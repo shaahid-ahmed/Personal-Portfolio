@@ -1,214 +1,140 @@
-"use client";
-
-import { useMemo, useState } from 'react';
 import { data } from '@/data/content';
-import { useGithubProjects } from '@/hooks/useGithubProjects';
+import DateText from '@/components/DateText';
 import Hero from '@/components/Hero';
 import Section from '@/components/Section';
-import Reveal from '@/components/Reveal';
-import Card from '@/components/Card';
 import TimelineItem from '@/components/TimelineItem';
-import ProjectCard from '@/components/ProjectCard';
-import FilterBar from '@/components/FilterBar';
+import ProjectsSection from '@/components/ProjectsSection';
 import HackathonCard from '@/components/HackathonCard';
 import SkillBadge from '@/components/SkillBadge';
 import PublicationCard from '@/components/PublicationCard';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/Icons';
 
 const skillGroups = [
   { key: 'languages', label: 'Languages' },
   { key: 'ml', label: 'ML & Data' },
-  { key: 'tools', label: 'Tools & Platforms' }
+  { key: 'tools', label: 'Tools & Platforms' },
 ];
 
-export default function Home() {
-  const allProjects = useGithubProjects();
-  const [activeFilter, setActiveFilter] = useState('All');
-
-  const projectCategories = useMemo(
-    () => ['All', ...new Set(data.projects.map((p) => p.category))],
-    []
+function Timeline({ items }) {
+  return (
+    <div>
+      {items.map((item) => (
+        <TimelineItem key={`${item.institution || item.company}-${item.role}`} item={item} />
+      ))}
+    </div>
   );
+}
 
-  const projectCounts = useMemo(() => {
-    const counts = { All: data.projects.length };
-    data.projects.forEach((p) => {
-      counts[p.category] = (counts[p.category] || 0) + 1;
-    });
-    return counts;
-  }, []);
-
-  // Featured work leads, so the grid has a clear entry point.
-  const filteredProjects = useMemo(() => {
-    const list =
-      activeFilter === 'All'
-        ? allProjects
-        : allProjects.filter((p) => p.category === activeFilter);
-    return [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-  }, [allProjects, activeFilter]);
+export default function Home() {
+  const { personal } = data;
 
   return (
-    <main className="flex min-h-screen flex-col items-center">
-      <Hero data={data.personal} />
+    <main id="main" tabIndex={-1} className="min-h-screen pb-16 focus-visible:outline-none md:pb-24">
+      <Hero data={personal} roles={data.projectRoles} />
 
-      <div className="flex w-full max-w-5xl flex-col gap-24 px-6 md:gap-32">
-        {/* EDUCATION */}
-        <Section id="education" index={1} title="Education">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {data.education.map((edu, idx) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <Card className="h-full">
-                  <p className="mb-4 font-mono text-xs text-muted">{edu.date}</p>
-                  <h3 className="font-display text-xl font-bold leading-snug text-crisp transition-colors group-hover:text-ocean">
-                    {edu.degree}
-                  </h3>
-                  <p className="mt-2 font-mono text-sm text-ocean">{edu.institution}</p>
-                  <p className="mt-4 border-t border-ocean/10 pt-4 font-body text-sm leading-relaxed text-cool">
-                    {edu.specialization}
-                  </p>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
+      <div className="shell flex flex-col gap-14 md:gap-20 md:pt-12">
+        <Section id="experience" title="Work Experience">
+          <Timeline items={data.experience} />
         </Section>
 
-        {/* EXPERIENCE */}
-        <Section id="experience" index={2} title="Work Experience">
-          <div>
-            {data.experience.map((exp, idx, arr) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <TimelineItem item={exp} isLast={idx === arr.length - 1} />
-              </Reveal>
-            ))}
-          </div>
+        <Section id="research" title="Research">
+          <Timeline items={data.research} />
         </Section>
 
-        {/* RESEARCH */}
-        <Section
-          id="research"
-          index={3}
-          title="Research"
-          kicker="Speech enhancement, combinatorial optimization, and applied machine learning."
-        >
-          <div>
-            {data.research.map((res, idx, arr) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <TimelineItem item={res} isLast={idx === arr.length - 1} />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* TEACHING */}
-        <Section id="teaching" index={4} title="Teaching">
-          <div>
-            {data.teaching.map((teach, idx, arr) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <TimelineItem item={teach} isLast={idx === arr.length - 1} />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* PROJECTS */}
-        <Section id="projects" index={5} title="Projects">
-          <Reveal>
-            <FilterBar
-              categories={projectCategories}
-              activeFilter={activeFilter}
-              setActiveFilter={setActiveFilter}
-              counts={projectCounts}
-            />
-          </Reveal>
-          <div key={activeFilter} className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {filteredProjects.map((project, idx) => (
-              <Reveal key={project.id} delay={Math.min(idx, 5) * 80}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* HACKATHONS */}
-        <Section id="hackathons" index={6} title="Hackathons">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {data.hackathons.map((hack, idx) => (
-              <Reveal key={idx} delay={idx * 90}>
-                <HackathonCard hackathon={hack} />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* PUBLICATIONS */}
-        <Section id="publications" index={7} title="Publications">
-          <div className="grid grid-cols-1 gap-6">
-            {data.publications.map((pub, index) => (
-              <Reveal key={index} delay={index * 90}>
-                <PublicationCard pub={pub} index={index} />
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* SKILLS */}
-        <Section id="skills" index={8} title="Technical Skills">
-          <div className="space-y-10">
-            {skillGroups.map((group, idx) => (
-              <Reveal key={group.key} delay={idx * 90}>
-                <div className="flex flex-col gap-4 md:flex-row md:gap-8">
-                  <h3 className="shrink-0 pt-2 font-mono text-sm text-ocean md:w-44">
-                    {group.label}
-                  </h3>
-                  <div className="flex flex-wrap gap-2.5">
-                    {data.skills[group.key].map((skill) => (
-                      <SkillBadge key={skill} skill={skill} />
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* CONTACT */}
-        <Section id="contact" index={9} title="Contact">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-card border border-ocean/15 bg-gradient-to-br from-surface via-surface to-ocean/[0.06] p-10 text-center shadow-card md:p-14">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-seafoam/10 blur-3xl"
-              />
-              <div className="relative">
-                <h3 className="font-display text-3xl font-bold text-crisp md:text-4xl">
-                  Ready to build?
-                </h3>
-                <p className="mx-auto mt-4 max-w-lg font-body leading-relaxed text-cool">
-                  I am currently open to new opportunities in software engineering, machine
-                  learning, and quantitative research.
+        <Section id="education" title="Education">
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+            {data.education.map((edu) => (
+              <li key={edu.degree} className="flex min-w-0 flex-col border-t border-line pt-4">
+                <h3 className="font-display text-lg font-bold">{edu.degree}</h3>
+                <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{edu.institution}</p>
+                <p className="mb-2 mt-1 grow text-[0.9375rem] text-muted">{edu.specialization}</p>
+                <p>
+                  <DateText>{edu.date}</DateText>
                 </p>
-                <a
-                  href={`mailto:${data.personal.email}`}
-                  className="mt-8 inline-flex items-center gap-2 rounded-pill bg-ocean px-8 py-3.5 font-mono text-sm font-medium text-white shadow-lift transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-deep"
-                >
-                  Get in touch
-                  <span aria-hidden="true">→</span>
-                </a>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
-                  <span>{data.personal.email}</span>
-                  <span aria-hidden="true" className="hidden h-1 w-1 rounded-full bg-ocean/40 sm:block" />
-                  <span>{data.personal.location}</span>
-                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="teaching" title="Teaching">
+          <Timeline items={data.teaching} />
+        </Section>
+
+        <Section id="projects" title="Projects">
+          <ProjectsSection projects={data.projects} roles={data.projectRoles} githubUrl={personal.github} />
+        </Section>
+
+        <Section id="hackathons" title="Hackathons">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {data.hackathons.map((hackathon) => (
+              <li key={hackathon.name} className="min-w-0">
+                <HackathonCard hackathon={hackathon} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="publications" title="Publications">
+          <ul className="grid grid-cols-1 gap-4 md:gap-6">
+            {data.publications.map((pub) => (
+              <li key={pub.url} className="min-w-0">
+                <PublicationCard pub={pub} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="skills" title="Technical Skills">
+          <div className="space-y-6">
+            {skillGroups.map(({ key, label }) => (
+              <div key={key} className="gap-6 md:grid md:grid-cols-[11rem_1fr] md:items-baseline">
+                <h3 className="mb-3 text-sm font-semibold text-accent md:mb-0">{label}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {data.skills[key].map((skill) => (
+                    <SkillBadge key={skill} skill={skill} />
+                  ))}
+                </ul>
               </div>
-            </div>
-          </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <div className="border border-line bg-surface px-6 py-10 text-center md:px-10">
+            <h3 className="mb-3 font-display text-3xl font-bold">Get in touch</h3>
+            <p className="mx-auto mb-6 max-w-[46ch] leading-relaxed text-muted">
+              I&rsquo;m always glad to talk about software engineering, machine learning and quantitative research.
+            </p>
+            <a href={`mailto:${personal.email}`} className="btn btn-primary px-8">
+              <MailIcon />
+              Get in touch
+            </a>
+            <p className="mt-4">
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex min-h-11 items-center break-all font-mono text-base text-ink underline decoration-accent/50 hover:text-accent"
+              >
+                {personal.email}
+              </a>
+            </p>
+            <p className="text-sm text-muted">{personal.location}</p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-3">
+              <li>
+                <a href={personal.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                  <GitHubIcon />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={personal.linkedin} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                  <LinkedInIcon />
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+          </div>
         </Section>
       </div>
-
-      <footer className="mt-24 w-full border-t border-ocean/10 py-8">
-        <p className="text-center font-mono text-xs text-muted">
-          Designed and built by {data.personal.name}
-        </p>
-      </footer>
     </main>
   );
 }

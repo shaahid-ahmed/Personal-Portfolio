@@ -1,75 +1,80 @@
-import Card from './Card';
+import DateText from '@/components/DateText';
+import Tags from '@/components/Tags';
+import { ExternalIcon, StarIcon } from '@/components/Icons';
+
+const linkClass =
+  'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong hover:underline';
 
 export default function ProjectCard({ project }) {
   return (
-    <Card accent={project.featured} className="flex h-full flex-col">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <h3 className="font-display text-xl font-bold leading-snug text-crisp transition-colors group-hover:text-ocean">
-          {project.title}
+    <article
+      className={`flex h-full flex-col border bg-surface px-5 pb-2 pt-5 md:px-6 md:pb-3 md:pt-6 ${
+        project.featured ? 'border-accent/60' : 'border-line'
+      }`}
+    >
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+        <h3 className="min-w-0 flex-1 basis-40 font-display text-xl font-bold text-ink">
+          {/* A larger pointer target for the repository; keyboard users have the link below. */}
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={-1}
+              className="hover:text-accent hover:underline"
+            >
+              {project.title}
+            </a>
+          ) : (
+            project.title
+          )}
         </h3>
         {project.featured && (
-          <span className="shrink-0 rounded-pill bg-ocean/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ocean">
+          <span className="shrink-0 border border-accent/30 bg-tint px-2 py-1 text-xs font-semibold text-accent-strong">
             Featured
           </span>
         )}
       </div>
-
-      {project.date && (
-        <p className="mb-4 font-mono text-xs text-muted">{project.date}</p>
-      )}
-
-      <p className="mb-6 flex-grow font-body text-sm leading-relaxed text-cool">
-        {project.description}
-      </p>
-
-      <div className="mb-6 flex flex-wrap gap-2">
-        {project.techStack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-pill bg-seafoam/10 px-2.5 py-1 font-mono text-[11px] text-deep"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-auto flex items-center gap-5 border-t border-ocean/10 pt-4 font-mono text-sm">
-        {project.githubUrl && (
+      <p className="mb-4 grow text-[0.9375rem] leading-relaxed text-muted">{project.description}</p>
+      <Tags items={project.techStack} className="mb-4" />
+      <div className="flex flex-wrap items-center gap-x-5 border-t border-line pt-2">
+        {project.githubUrl ? (
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-cool transition-colors hover:text-ocean"
+            aria-label={`GitHub: ${project.title}`}
+            className={linkClass}
           >
             GitHub
-            <span aria-hidden="true" className="transition-transform duration-300 hover:translate-x-0.5">↗</span>
+            <ExternalIcon size={14} />
           </a>
+        ) : (
+          <span className="inline-flex min-h-11 items-center text-sm text-muted">Private repository</span>
         )}
         {project.liveUrl && (
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-cool transition-colors hover:text-ocean"
+            aria-label={`Live demo: ${project.title}`}
+            className={linkClass}
           >
-            Live Demo <span aria-hidden="true">↗</span>
+            Live demo
+            <ExternalIcon size={14} />
           </a>
         )}
-        {project.stars !== undefined && (
-          <span className="ml-auto inline-flex items-center gap-1 text-muted">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7-6.2-3.4L5.8 21 7 14.2 2 9.4l7-.9z" />
-            </svg>
-            {project.stars}
-          </span>
-        )}
+        <span className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-x-4">
+          {project.stars > 0 && (
+            <span className="flex items-center gap-1 font-mono text-sm tabular-nums text-muted">
+              <StarIcon size={14} />
+              {project.stars}
+              <span className="sr-only"> GitHub stars</span>
+            </span>
+          )}
+          <DateText>{project.date}</DateText>
+        </span>
       </div>
-    </Card>
+    </article>
   );
 }

@@ -1,32 +1,17 @@
-export default function FilterBar({ categories, activeFilter, setActiveFilter, counts = {} }) {
+export default function FilterBar({ options, activeFilter, setActiveFilter }) {
   return (
-    <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects by category">
-      {categories.map((cat) => {
-        const isActive = activeFilter === cat;
-        return (
-          <button
-            key={cat}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            onClick={() => setActiveFilter(cat)}
-            className={`inline-flex items-center gap-2 rounded-pill border px-4 py-1.5 font-mono text-sm transition-all duration-300 ease-smooth ${
-              isActive
-                ? 'border-ocean bg-ocean text-white shadow-lift'
-                : 'border-ocean/20 bg-surface text-cool hover:-translate-y-0.5 hover:border-ocean/50 hover:text-deep'
-            }`}
-          >
-            {cat}
-            {counts[cat] !== undefined && (
-              <span
-                className={`font-mono text-[10px] ${isActive ? 'text-white/70' : 'text-muted'}`}
-              >
-                {counts[cat]}
-              </span>
-            )}
-          </button>
-        );
-      })}
+    <div role="group" aria-label="Filter projects by role" className="flex flex-wrap gap-2">
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={activeFilter === option}
+          onClick={() => setActiveFilter(option)}
+          className="btn border-line bg-surface px-4 text-muted hover:border-accent hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
+        >
+          {option}
+        </button>
+      ))}
     </div>
   );
 }

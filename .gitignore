@@ -4,6 +4,10 @@ out/
 build/
 .DS_Store
 *.pem
+*.log
 .env*.local
 .vercel
 next-env.d.ts
+
+# Local design-review screenshots
+.impeccable/review/

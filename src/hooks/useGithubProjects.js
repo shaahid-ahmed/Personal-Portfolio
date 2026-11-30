@@ -1,34 +1,49 @@
 import { useState, useEffect } from 'react';
-import { data } from '@/data/content';
 
-export function useGithubProjects() {
-  const [projects, setProjects] = useState(data.projects);
+// "https://github.com/Owner/Repo" -> "owner/repo"
+function repoKey(url) {
+  return new URL(url).pathname.split('/').filter(Boolean).slice(0, 2).join('/').toLowerCase();
+}
+
+// Adds star counts and missing demo links from GitHub. The page is complete without them.
+export function useGithubProjects(localProjects, profileUrl) {
+  const [projects, setProjects] = useState(localProjects);
 
   useEffect(() => {
-    async function fetchRepos() {
+    const controller = new AbortController();
+    const [username] = new URL(profileUrl).pathname.split('/').filter(Boolean);
+
+    async function enrich() {
       try {
-        const res = await fetch('https://api.github.com/users/shaahid-ahmed/repos');
-        const repos = await res.json();
-        
-        const mergedProjects = data.projects.map(localProj => {
-          const remoteRepo = repos.find(r => r.name === localProj.id);
-          if (remoteRepo) {
-             return {
-               ...localProj,
-               stars: remoteRepo.stargazers_count,
-               liveUrl: localProj.liveUrl || remoteRepo.homepage || null
-             };
-          }
-          return localProj;
+        const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100`, {
+          signal: controller.signal,
         });
-        
-        setProjects(mergedProjects);
+        if (!res.ok) return; // for example, the hourly rate limit
+        const repos = await res.json();
+        if (!Array.isArray(repos)) return;
+
+        const byKey = new Map(repos.map((repo) => [repo.full_name.toLowerCase(), repo]));
+        setProjects(
+          localProjects.map((project) => {
+            const repo = project.githubUrl && byKey.get(repoKey(project.githubUrl));
+            if (!repo) return project;
+            // A repository homepage counts as a demo only if it is a web address outside GitHub.
+            const homepage = /^https?:\/\/(?!(www\.)?github\.com\/)/i.test(repo.homepage ?? '') ? repo.homepage : null;
+            return {
+              ...project,
+              stars: repo.stargazers_count,
+              liveUrl: project.liveUrl || homepage,
+            };
+          }),
+        );
       } catch (error) {
-        console.error("Failed to fetch Github data", error);
+        if (error.name !== 'AbortError') console.warn('GitHub data unavailable', error);
       }
     }
-    fetchRepos();
-  }, []);
+
+    enrich();
+    return () => controller.abort();
+  }, [localProjects, profileUrl]);
 
   return projects;
 }

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T05:58:20Z",
+  "title": "Design System: Personal Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Tide Teal",
+        "canonical": "rgb(15 118 110)",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 186.4)",
+          "oklch(26.4% 0.056 186.4)",
+          "oklch(37.9% 0.075 186.4)",
+          "oklch(49.3% 0.085 186.4)",
+          "oklch(60.7% 0.085 186.4)",
+          "oklch(72.1% 0.075 186.4)",
+          "oklch(83.6% 0.056 186.4)",
+          "oklch(95.0% 0.026 186.4)"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Deeper Tide",
+        "canonical": "rgb(17 94 89)",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 188.2)",
+          "oklch(26.4% 0.046 188.2)",
+          "oklch(37.9% 0.062 188.2)",
+          "oklch(49.3% 0.070 188.2)",
+          "oklch(60.7% 0.070 188.2)",
+          "oklch(72.1% 0.062 188.2)",
+          "oklch(83.6% 0.046 188.2)",
+          "oklch(95.0% 0.022 188.2)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Sea Mist Paper",
+        "canonical": "rgb(244 247 248)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 219.5)",
+          "oklch(26.4% 0.002 219.5)",
+          "oklch(37.9% 0.003 219.5)",
+          "oklch(49.3% 0.003 219.5)",
+          "oklch(60.7% 0.003 219.5)",
+          "oklch(72.1% 0.003 219.5)",
+          "oklch(83.6% 0.002 219.5)",
+          "oklch(95.0% 0.001 219.5)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 0.0)",
+          "oklch(26.4% 0.000 0.0)",
+          "oklch(37.9% 0.000 0.0)",
+          "oklch(49.3% 0.000 0.0)",
+          "oklch(60.7% 0.000 0.0)",
+          "oklch(72.1% 0.000 0.0)",
+          "oklch(83.6% 0.000 0.0)",
+          "oklch(95.0% 0.000 0.0)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Pale Teal Wash",
+        "canonical": "rgb(230 244 242)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 186.7)",
+          "oklch(26.4% 0.010 186.7)",
+          "oklch(37.9% 0.013 186.7)",
+          "oklch(49.3% 0.015 186.7)",
+          "oklch(60.7% 0.015 186.7)",
+          "oklch(72.1% 0.013 186.7)",
+          "oklch(83.6% 0.010 186.7)",
+          "oklch(95.0% 0.005 186.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Teal Hairline",
+        "canonical": "rgb(207 227 225)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 189.5)",
+          "oklch(26.4% 0.014 189.5)",
+          "oklch(37.9% 0.019 189.5)",
+          "oklch(49.3% 0.021 189.5)",
+          "oklch(60.7% 0.021 189.5)",
+          "oklch(72.1% 0.019 189.5)",
+          "oklch(83.6% 0.014 189.5)",
+          "oklch(95.0% 0.007 189.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "rgb(15 23 42)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 265.8)",
+          "oklch(26.4% 0.026 265.8)",
+          "oklch(37.9% 0.035 265.8)",
+          "oklch(49.3% 0.039 265.8)",
+          "oklch(60.7% 0.039 265.8)",
+          "oklch(72.1% 0.035 265.8)",
+          "oklch(83.6% 0.026 265.8)",
+          "oklch(95.0% 0.012 265.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "rgb(71 85 105)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 257.3)",
+          "oklch(26.4% 0.024 257.3)",
+          "oklch(37.9% 0.033 257.3)",
+          "oklch(49.3% 0.037 257.3)",
+          "oklch(60.7% 0.037 257.3)",
+          "oklch(72.1% 0.033 257.3)",
+          "oklch(83.6% 0.024 257.3)",
+          "oklch(95.0% 0.011 257.3)"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Aqua Selection",
+        "canonical": "rgb(153 246 228)",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 180.4)",
+          "oklch(26.4% 0.060 180.4)",
+          "oklch(37.9% 0.081 180.4)",
+          "oklch(49.3% 0.091 180.4)",
+          "oklch(60.7% 0.091 180.4)",
+          "oklch(72.1% 0.081 180.4)",
+          "oklch(83.6% 0.060 180.4)",
+          "oklch(95.0% 0.028 180.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero from 48em."
+      },
+      "display-compact": {
+        "displayName": "Display compact",
+        "purpose": "The name in the hero below 48em."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles from 48em; the contact panel title."
+      },
+      "headline-compact": {
+        "displayName": "Headline compact",
+        "purpose": "Section titles below 48em."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Timeline organisations, project names, header mark."
+      },
+      "title-small": {
+        "displayName": "Title small",
+        "purpose": "Degrees, hackathons, publications."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero tagline below 48em."
+      },
+      "lead-wide": {
+        "displayName": "Lead wide",
+        "purpose": "Hero tagline from 48em."
+      },
+      "affiliation": {
+        "displayName": "Affiliation",
+        "purpose": "Teal role line in timeline entries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bullets and card descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, card links, skill group names."
+      },
+      "nav": {
+        "displayName": "Navigation",
+        "purpose": "Section links."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Featured badge."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Dates, star counts, skill names."
+      },
+      "data-small": {
+        "displayName": "Data small",
+        "purpose": "Technology tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-drop",
+        "value": "0 12px 24px -12px rgb(var(--ink) / 0.25)",
+        "purpose": "Only the open menu panel below 64em."
+      }
+    ],
+    "motion": [
+      {
+        "name": "colour-state",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Colour transitions on buttons, inline navigation links, the header GitHub link and the publication card border."
+      },
+      {
+        "name": "typed-name",
+        "value": "45ms per letter, 150ms start delay, linear",
+        "purpose": "One-time reveal of the hero name, only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "cursor-blink",
+        "value": "1s steps(1, end), 3 iterations",
+        "purpose": "Cursor after the typed name, then rests."
+      },
+      {
+        "name": "anchor-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "In-page travel, only under prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40em"
+      },
+      {
+        "name": "md",
+        "value": "48em"
+      },
+      {
+        "name": "lg",
+        "value": "64em"
+      },
+      {
+        "name": "xl",
+        "value": "80em"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: filled teal, square.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 6-10 7L2 6\"/></svg>Get in touch</a>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border: 1px solid; border-radius: 0; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: rgb(var(--accent, 15 118 110)); border-color: rgb(var(--accent, 15 118 110)); color: #fff; } @media (hover: hover) { .ds-btn-primary:hover { background: rgb(var(--accent-strong, 17 94 89)); border-color: rgb(var(--accent-strong, 17 94 89)); } } .ds-btn-primary:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Companion actions: white with teal label and a 40% teal border.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 6-10 7L2 6\"/></svg>Email</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border: 1px solid; border-radius: 0; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); background: rgb(var(--surface, 255 255 255)); border-color: rgb(var(--accent, 15 118 110) / 0.4); color: rgb(var(--accent, 15 118 110)); } @media (hover: hover) { .ds-btn-secondary:hover { border-color: rgb(var(--accent, 15 118 110)); color: rgb(var(--accent-strong, 17 94 89)); } } .ds-btn-secondary:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Buttons",
+      "kind": "chip",
+      "refersTo": "filter-button",
+      "description": "Toggle group; the pressed button fills teal.",
+      "html": "<div role=\"group\" aria-label=\"Filter projects by role\" class=\"ds-filters\"><button type=\"button\" class=\"ds-filter\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-filter\" aria-pressed=\"false\">Software</button><button type=\"button\" class=\"ds-filter\" aria-pressed=\"false\">ML</button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-filter { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border: 1px solid; border-radius: 0; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); padding: 0.5rem 1rem; background: rgb(var(--surface, 255 255 255)); border-color: rgb(var(--line, 207 227 225)); color: rgb(var(--muted, 71 85 105)); } @media (hover: hover) { .ds-filter:hover { border-color: rgb(var(--accent, 15 118 110)); color: rgb(var(--ink, 15 23 42)); } } .ds-filter[aria-pressed=\"true\"] { background: rgb(var(--accent, 15 118 110)); border-color: rgb(var(--accent, 15 118 110)); color: #fff; } .ds-filter:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Technology Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Static mono label on the pale teal wash.",
+      "html": "<ul class=\"ds-tags\" aria-label=\"Technologies\"><li class=\"ds-tag\">Python</li><li class=\"ds-tag\">PyTorch</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-tag { background: rgb(var(--tint, 230 244 242)); color: rgb(var(--accent-strong, 17 94 89)); padding: 0.25rem 0.5rem; font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-ligatures: none; font-size: 0.75rem; line-height: 1rem; }"
+    },
+    {
+      "name": "Skill Badge",
+      "kind": "chip",
+      "refersTo": "skill-badge",
+      "description": "Static bordered mono label for skill lists.",
+      "html": "<ul class=\"ds-skills\"><li class=\"ds-skill\">Python</li><li class=\"ds-skill\">Docker</li></ul>",
+      "css": ".ds-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; } .ds-skill { background: rgb(var(--surface, 255 255 255)); border: 1px solid rgb(var(--line, 207 227 225)); color: rgb(var(--ink, 15 23 42)); padding: 0.375rem 0.75rem; font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-ligatures: none; font-size: 0.875rem; line-height: 1.25rem; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Featured variant: title, badge, description, tags and a divided link row.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><h3 class=\"ds-card-title\">Project title</h3><span class=\"ds-badge\">Featured</span></div><p class=\"ds-card-text\">A short description of what was built and what it achieved.</p><ul class=\"ds-card-tags\"><li>Python</li><li>NumPy</li></ul><div class=\"ds-card-foot\"><a href=\"#\" class=\"ds-card-link\">GitHub <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/></svg></a><span class=\"ds-card-date\">Jan 2000 &ndash; May 2000</span></div></article>",
+      "css": ".ds-card { background: rgb(var(--surface, 255 255 255)); border: 1px solid rgb(var(--accent, 15 118 110) / 0.6); padding: 1.5rem 1.5rem 0.75rem; max-width: 30rem; } .ds-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; } .ds-card-title { margin: 0; font-family: var(--font-display, 'Space Grotesk'), system-ui, sans-serif; font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: rgb(var(--ink, 15 23 42)); } .ds-badge { border: 1px solid rgb(var(--accent, 15 118 110) / 0.3); background: rgb(var(--tint, 230 244 242)); color: rgb(var(--accent-strong, 17 94 89)); padding: 0.25rem 0.5rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.75rem; line-height: 1rem; font-weight: 600; } .ds-card-text { margin: 0 0 1rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.625; color: rgb(var(--muted, 71 85 105)); } .ds-card-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 1rem; padding: 0; } .ds-card-tags li { background: rgb(var(--tint, 230 244 242)); color: rgb(var(--accent-strong, 17 94 89)); padding: 0.25rem 0.5rem; font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-ligatures: none; font-size: 0.75rem; line-height: 1rem; } .ds-card-foot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; border-top: 1px solid rgb(var(--line, 207 227 225)); padding-top: 0.5rem; } .ds-card-link { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.375rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; color: rgb(var(--accent, 15 118 110)); text-decoration: none; text-underline-offset: 4px; } @media (hover: hover) { .ds-card-link:hover { color: rgb(var(--accent-strong, 17 94 89)); text-decoration: underline; } } .ds-card-link:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; } .ds-card-date { margin-left: auto; font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-ligatures: none; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: rgb(var(--muted, 71 85 105)); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Wide-screen header: mark, section links with current state, Contact button.",
+      "html": "<header class=\"ds-header\"><a href=\"#\" class=\"ds-mark\">SAN.</a><nav class=\"ds-links\" aria-label=\"Main\"><a href=\"#\" aria-current=\"location\">Experience</a><a href=\"#\">Research</a><a href=\"#\">Projects</a></nav><a href=\"#\" class=\"ds-contact\">Contact</a></header>",
+      "css": ".ds-header { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; min-height: 4rem; padding: 0 24px; background: rgb(var(--paper, 244 247 248)); border-bottom: 1px solid rgb(var(--line, 207 227 225)); } .ds-mark { margin-right: auto; display: inline-flex; min-height: 44px; align-items: center; font-family: var(--font-display, 'Space Grotesk'), system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; color: rgb(var(--ink, 15 23 42)); text-decoration: none; } .ds-links { display: flex; flex-wrap: wrap; } .ds-links a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 0.5rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; color: rgb(var(--muted, 71 85 105)); text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 2px; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-links a[aria-current] { color: rgb(var(--accent, 15 118 110)); text-decoration-line: underline; } @media (hover: hover) { .ds-links a:hover, .ds-mark:hover { color: rgb(var(--accent, 15 118 110)); } } .ds-contact { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border: 1px solid; border-radius: 0; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); padding: 0.5rem 1rem; background: rgb(var(--accent, 15 118 110)); border-color: rgb(var(--accent, 15 118 110)); color: #fff; } @media (hover: hover) { .ds-contact:hover { background: rgb(var(--accent-strong, 17 94 89)); border-color: rgb(var(--accent-strong, 17 94 89)); } } .ds-mark:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; } .ds-links a:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; } .ds-contact:focus-visible { outline: 2px solid rgb(var(--accent, 15 118 110)); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "description": "Title completed by a hairline; nothing sits above it.",
+      "html": "<div class=\"ds-section-head\"><h2>Section title</h2><div aria-hidden=\"true\"></div></div>",
+      "css": ".ds-section-head { display: flex; align-items: center; gap: 1rem; } .ds-section-head h2 { margin: 0; font-family: var(--font-display, 'Space Grotesk'), system-ui, sans-serif; font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; color: rgb(var(--ink, 15 23 42)); } .ds-section-head div { height: 1px; flex: 1; background: rgb(var(--line, 207 227 225)); }"
+    },
+    {
+      "name": "Timeline Entry",
+      "kind": "custom",
+      "refersTo": "timeline-dot",
+      "description": "Dated record on a hairline rule with a teal dot and dash bullets.",
+      "html": "<article class=\"ds-entry\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><div class=\"ds-entry-head\"><h3>Organisation</h3><span>Jan 2000 &ndash; May 2000</span></div><p>Role title</p><ul><li>What was done, with the <strong>measured result</strong>.</li><li>A second contribution.</li></ul></article>",
+      "css": ".ds-entry { position: relative; border-left: 1px solid rgb(var(--line, 207 227 225)); padding-left: 2rem; margin-left: 5px; } .ds-dot { position: absolute; left: -5px; top: 0.5rem; width: 0.625rem; height: 0.625rem; border-radius: 9999px; background: rgb(var(--accent, 15 118 110)); } .ds-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 1rem; } .ds-entry h3 { margin: 0; font-family: var(--font-display, 'Space Grotesk'), system-ui, sans-serif; font-size: 1.25rem; line-height: 1.75rem; font-weight: 700; color: rgb(var(--ink, 15 23 42)); } .ds-entry-head span { font-family: var(--font-mono, 'JetBrains Mono'), ui-monospace, monospace; font-variant-ligatures: none; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: rgb(var(--muted, 71 85 105)); } .ds-entry p { margin: 0.25rem 0 0.75rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: rgb(var(--accent, 15 118 110)); } .ds-entry ul { list-style: none; margin: 0; padding: 0; max-width: 60ch; } .ds-entry li { position: relative; padding-left: 1.25rem; font-family: var(--font-body, 'Inter'), system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.625; color: rgb(var(--muted, 71 85 105)); } .ds-entry li + li { margin-top: 0.375rem; } .ds-entry li::before { content: \"\"; position: absolute; left: 0; top: 0.8em; width: 0.625rem; height: 1px; background: rgb(var(--accent, 15 118 110)); } .ds-entry strong { font-weight: 600; color: rgb(var(--ink, 15 23 42)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Coastal Ledger",
+    "overview": "A light, single-theme page that reads like a well-kept record with a view of the sea at the top. One photograph opens it, fading into a pale blue-grey paper. Everything below is a ledger: section titles that run out into a hairline, entries marked on a thin vertical rule, dates set in monospace, and flat white cards with square corners.\n\nTeal is the only accent hue in the interface. It marks what can be pressed, who the work was done with, and where the reader is. Navy-black headings and slate body text do the rest. Density is moderate: compact entries and two-column grids inside a narrow measure, with generous gaps between sections.",
+    "keyCharacteristics": [
+      "Light only. `color-scheme: light`; no dark theme exists.",
+      "One teal in two depths, on pale paper and white.",
+      "Square corners everywhere except the round timeline dot.",
+      "Flat surfaces separated by 1px borders and tone; one shadow, on the open mobile menu.",
+      "Three self-hosted variable families: Space Grotesk, Inter, JetBrains Mono.",
+      "One photograph, in the hero only.",
+      "One entrance animation, the typed name; everything else that moves is a state change or scrolling."
+    ],
+    "rules": [
+      {
+        "name": "The One Teal Rule",
+        "body": "Teal is the only accent hue. Use it for action, affiliation, position and small group labels; keep titles in navy ink and running copy in slate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full-Strength Text Rule",
+        "body": "Teal text is always `accent` or `accent-strong` at full opacity. Partial opacity belongs to borders, underlines and the scrollbar.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Data Rule",
+        "body": "JetBrains Mono is for dates, counts, technology names and literal addresses. Sentences are never set in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Literal Names Rule",
+        "body": "Technology names in tags and skill badges switch ligatures off. Dates use tabular figures, join with an en dash, and break only between the two ends.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Before Shadow Rule",
+        "body": "Separate surfaces with a border or a change of tone. A shadow is reserved for a panel that floats over content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take colour from the role tokens (`paper`, `surface`, `tint`, `line`, `ink`, `muted`, `accent`, `accent-strong`).",
+      "**Do** use `accent-strong` for text on the pale teal wash.",
+      "**Do** keep corners square; round only the timeline dot.",
+      "**Do** separate surfaces with a 1px hairline or the step from paper to white.",
+      "**Do** give controls a 44px minimum height and keep the 2px teal focus outline, offset 3px.",
+      "**Do** mark pressed and current states in the markup (`aria-pressed`, `aria-current`) as well as in colour.",
+      "**Do** place content in the 64rem shell with its 24px gutter.",
+      "**Do** write breakpoints in em, using 40em, 48em and 64em.",
+      "**Do** draw new icons in the same 24-unit, 2-stroke set.",
+      "**Do** gate any animation behind `prefers-reduced-motion: no-preference` and keep content present without it."
+    ],
+    "donts": [
+      "**Don't** add a second accent hue to the interface.",
+      "**Don't** set text in partial-opacity or lighter teal.",
+      "**Don't** add shadows to cards, buttons or badges.",
+      "**Don't** give static cards or chips a hover state; hover signals something that can be pressed.",
+      "**Don't** set sentences in monospace.",
+      "**Don't** add further entrance animations to sections or cards; the typed name is the single authored moment."
+    ]
+  }
+}

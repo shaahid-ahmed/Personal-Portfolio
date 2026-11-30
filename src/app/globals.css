@@ -2,110 +2,171 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Design tokens. Channels are space-separated RGB so Tailwind's /opacity
-  modifiers resolve through rgb(var(--token) / <alpha-value>).
-*/
-:root {
-  --base: 244 247 248;       /* page ground - sea-salt gray */
-  --base-alt: 235 241 242;   /* recessed ground, section banding */
-  --surface: 255 255 255;    /* raised card */
-  --surface-alt: 248 251 251;/* secondary card / inner well */
-  --ocean: 15 118 110;       /* primary accent */
-  --seafoam: 20 184 166;     /* hover accent */
-  --deep: 19 78 74;          /* pressed / dark accent */
-  --sand: 234 226 210;       /* warm neutral for contrast against teal */
-  --crisp: 15 23 42;         /* headings */
-  --cool: 71 85 105;         /* body copy */
-  --muted: 100 116 139;      /* captions, metadata */
-}
-
 @layer base {
+  :root {
+    color-scheme: light;
+
+    --paper: 244 247 248;       /* page background */
+    --surface: 255 255 255;     /* cards */
+    --tint: 230 244 242;        /* light teal wash behind tags */
+    --line: 207 227 225;        /* hairlines and borders */
+    --ink: 15 23 42;            /* headings */
+    --muted: 71 85 105;         /* body text */
+    --accent: 15 118 110;       /* teal for text, actions and focus */
+    --accent-strong: 17 94 89;  /* hover, and teal text on tint */
+    --selection: 153 246 228;
+  }
+
   html {
-    scroll-behavior: smooth;
+    /* Keeps anchored and focused content clear of the fixed header. */
+    scroll-padding-top: 5rem;
+    scrollbar-color: rgb(var(--accent) / 0.75) rgb(var(--paper));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    background-color: rgb(var(--base));
-    color: rgb(var(--crisp));
-    /* Faint grain so the large flat areas do not read as dead space. */
-    background-image: radial-gradient(rgb(var(--ocean) / 0.05) 1px, transparent 1px);
-    background-size: 22px 22px;
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+    caret-color: rgb(var(--accent));
   }
 
-  /* Anchor targets clear the fixed 4rem navbar without margin hacks. */
-  section[id] {
-    scroll-margin-top: 5.5rem;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    text-underline-offset: 4px;
   }
 
   ::selection {
-    background-color: rgb(var(--ocean) / 0.22);
-    color: rgb(var(--deep));
+    background: rgb(var(--selection));
+    color: rgb(var(--ink));
   }
 
-  /* One visible focus treatment for every interactive element. */
-  a:focus-visible,
-  button:focus-visible {
-    outline: 2px solid rgb(var(--ocean));
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
-    border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Shared card shell - see components/Card.jsx */
-  .card-shell {
-    @apply relative rounded-card border border-ocean/15 bg-surface shadow-card
-           transition-all duration-300 ease-smooth;
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-[24px];
   }
-  .card-shell:hover {
-    @apply border-ocean/40 shadow-lift -translate-y-1;
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border px-5 py-2 font-body text-sm font-semibold transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:border-accent-strong hover:bg-accent-strong;
+  }
+
+  .btn-secondary {
+    @apply border-accent/40 bg-surface text-accent hover:border-accent hover:text-accent-strong;
+  }
+
+  .skip-link {
+    @apply btn btn-primary fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0;
+  }
+
+  /* The sunset photo: a band above the name on phones, open to the right of it on wide screens. */
+  .hero-wash {
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--paper) / 0.2) 0%,
+      rgb(var(--paper) / 0.55) 55%,
+      rgb(var(--paper)) 100%
+    );
+  }
+
+  @screen md {
+    .hero-wash {
+      background:
+        linear-gradient(to bottom, rgb(var(--paper) / 0) 65%, rgb(var(--paper)) 100%),
+        linear-gradient(
+          to right,
+          rgb(var(--paper)) 0%,
+          rgb(var(--paper) / 0.95) 38%,
+          rgb(var(--paper) / 0.85) 55%,
+          rgb(var(--paper) / 0.65) 78%,
+          rgb(var(--paper) / 0.5) 100%
+        );
+    }
   }
 }
 
-/* Scroll reveal: hidden until the observer marks the element visible. */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
-}
-.reveal[data-visible='true'] {
-  opacity: 1;
-  transform: none;
+/*
+ * The name is always in the HTML and holds its space. Where motion is welcome,
+ * its letters appear one at a time, once; the cursor blinks three times and rests.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .type-char {
+    position: relative;
+    animation: type-in 1ms linear both;
+    animation-delay: calc(var(--i) * 45ms + 150ms);
+  }
+
+  .type-char::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    bottom: 0.12em;
+    width: 0.45em;
+    height: 0.08em;
+    background: rgb(var(--accent));
+    opacity: 0;
+    animation: type-caret 45ms linear;
+    animation-delay: calc(var(--i) * 45ms + 150ms);
+  }
+
+  .type-cursor {
+    animation:
+      type-show 1ms linear both,
+      type-blink 1s steps(1, end) 3;
+    animation-delay: calc(var(--i) * 45ms + 150ms);
+  }
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: rgb(var(--base));
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--ocean) / 0.35);
-  border-radius: 999px;
-  border: 3px solid rgb(var(--base));
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--ocean) / 0.7);
+@keyframes type-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+/* Ends hidden, so a caret can never linger under a letter. */
+@keyframes type-caret {
+  from, 99% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes type-show {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@keyframes type-blink {
+  50% { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  button[type='button'][aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
   }
 }
