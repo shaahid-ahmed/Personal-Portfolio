@@ -244,7 +244,7 @@ Measured text contrast: ink on paper 16.6:1, slate on paper 7.0:1, teal on paper
 - **Title small** (700, 1.125rem): degrees, hackathons, publications.
 - **Lead** (500, `lead`, `lead-wide` from 48em, ink): the hero tagline, held to 34ch.
 - **Affiliation** (600, teal): the line under a title naming a role, institution or partner. It is 1rem in timelines, 0.9375rem in education and 0.875rem in hackathon cards.
-- **Body** (400, 0.9375rem, 1.625, slate): bullets and card descriptions. Timeline bullets are capped at 72ch; the contact paragraph is 1rem and capped at 46ch. Education detail lines use the same size at 1.5 line height, and publication venues use 0.875rem.
+- **Body** (400, 0.9375rem, 1.625, slate): bullets and card descriptions. Timeline bullets are capped at 60ch; the contact paragraph is 1rem and capped at 46ch. Education detail lines use the same size at 1.5 line height, and publication venues use 0.875rem.
 - **Label** (600, 0.875rem): buttons, card links, skill group names, the header GitHub link. Navigation links use weight 500.
 - **Badge** (600, 0.75rem): the Featured badge.
 - **Data** (mono 400, 0.875rem): date ranges, star counts, skill names. Tags use 0.75rem; the plain-text address link uses 1rem.

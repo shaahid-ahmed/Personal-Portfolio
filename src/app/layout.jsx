@@ -8,14 +8,24 @@ const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', 
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
-const title = `${data.personal.name} | Portfolio`;
+const title = `${data.personal.name} | Software Engineer & ML Researcher`;
 const description = data.personal.tagline;
 
 export const metadata = {
-  title,
+  metadataBase: new URL('https://shaahid-ahmed.vercel.app'),
+  title: { default: title, template: `%s | ${data.personal.name}` },
   description,
-  openGraph: { title, description, type: 'website', siteName: data.personal.name },
-  twitter: { card: 'summary', title, description },
+  keywords: [
+    data.personal.name,
+    'machine learning',
+    'software engineer',
+    'NYU',
+    'speech and audio processing',
+    'quantitative research',
+  ],
+  authors: [{ name: data.personal.name }],
+  openGraph: { title, description, type: 'website', locale: 'en_US', siteName: data.personal.name },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export const viewport = {

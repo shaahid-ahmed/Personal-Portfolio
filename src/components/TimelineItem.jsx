@@ -22,8 +22,11 @@ export default function TimelineItem({ item }) {
         <h3 className="min-w-0 font-display text-xl font-bold text-ink">{item.institution || item.company}</h3>
         <DateText>{item.date}</DateText>
       </div>
-      <p className="mb-3 mt-1 text-base font-semibold text-accent">{item.role}</p>
-      <ul className="max-w-[72ch] space-y-1.5">
+      <p className="mb-3 mt-1 text-base font-semibold text-accent">
+        {item.role}
+        {item.location && <span className="font-normal text-muted"> · {item.location}</span>}
+      </p>
+      <ul className="max-w-[60ch] space-y-1.5">
         {item.bullets.map((bullet) => (
           <li
             key={bullet}

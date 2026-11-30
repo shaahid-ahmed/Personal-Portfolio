@@ -75,7 +75,7 @@ export default function Home() {
         </Section>
 
         <Section id="publications" title="Publications">
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          <ul className="grid grid-cols-1 gap-4 md:gap-6">
             {data.publications.map((pub) => (
               <li key={pub.url} className="min-w-0">
                 <PublicationCard pub={pub} />
@@ -117,6 +117,7 @@ export default function Home() {
                 {personal.email}
               </a>
             </p>
+            <p className="text-sm text-muted">{personal.location}</p>
             <ul className="mt-4 flex flex-wrap justify-center gap-3">
               <li>
                 <a href={personal.github} target="_blank" rel="noreferrer" className="btn btn-secondary">

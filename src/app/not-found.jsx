@@ -1,8 +1,7 @@
 import Link from 'next/link';
-import { data } from '@/data/content';
 
 export const metadata = {
-  title: `Page not found | ${data.personal.name}`,
+  title: 'Page not found',
 };
 
 export default function NotFound() {

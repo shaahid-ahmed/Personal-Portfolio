@@ -1,9 +1,13 @@
-node_modules
+node_modules/
 .next/
 out/
+build/
 .DS_Store
-.env*.local
+*.pem
 *.log
+.env*.local
+.vercel
+next-env.d.ts
 
 # Local design-review screenshots
 .impeccable/review/

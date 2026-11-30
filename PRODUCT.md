@@ -20,7 +20,7 @@ Success is a visitor who understands the owner's strengths quickly and then open
 
 ## Positioning
 
-An NYU M.S. Computer Science student (Sep 2025 to May 2027) whose record spans research internships at Samsung R&D Institute, IIT Madras and NIT Tiruchirappalli, two IEEE conference publications, industrial toolpath optimisation work, data science teaching and hackathon builds.
+An NYU M.S. Computer Science student (Sep 2025 to May 2027) whose record spans research internships at Samsung R&D Institute, IIT Madras and NIT Tiruchirappalli, an IEEE Access paper and two IEEE conference publications, a software development internship at Amazon Web Services (May to Aug 2026), industrial toolpath optimisation work, data science teaching and hackathon builds.
 
 ## Operating Context
 
@@ -44,11 +44,11 @@ An NYU M.S. Computer Science student (Sep 2025 to May 2027) whose record spans r
 
 ## Evidence on Hand
 
-- Content: `src/data/content.js` (two degrees, one industry internship, three research internships, two teaching roles, eighteen projects (one in a private repository, shown without a link), two hackathons, two publications, skill lists).
-- External proof: public GitHub repositories, one live project demo (AI Signals), two IEEE Xplore publication links.
+- Content: `src/data/content.js` (two degrees, two industry internships, three research internships, three teaching roles, eighteen projects (one in a private repository, shown without a link), two hackathons, three publications, skill lists).
+- External proof: public GitHub repositories, one live project demo (AI Signals), three IEEE Xplore publication links.
 - Imagery: `public/beach.jpg` only.
 - Icons: an "S." mark in `public/favicon.ico`, `src/app/icon.png` and `src/app/apple-icon.png`.
-- Absent, and not to be fabricated: project screenshots, a portrait, testimonials, a résumé file, a social preview image, a confirmed public site URL.
+- Absent, and not to be fabricated: project screenshots, a portrait, testimonials, a résumé file, a social preview image, a confirmed public site URL (the metadata and README name different Vercel addresses).
 
 ## Product Principles
 
