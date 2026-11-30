@@ -1,20 +1,38 @@
+import DateText from '@/components/DateText';
+
+// Weights the figures named in the entry's `highlights` so they can be found at a glance.
+function emphasise(text, highlights = []) {
+  const phrase = highlights.find((candidate) => text.includes(candidate));
+  if (!phrase) return text;
+  const [before, ...rest] = text.split(phrase);
+  return (
+    <>
+      {before}
+      <strong className="font-semibold text-ink">{phrase}</strong>
+      {rest.join(phrase)}
+    </>
+  );
+}
+
 export default function TimelineItem({ item }) {
   return (
-    <div className="relative pl-8 pb-10 border-l border-ocean/20 last:pb-0 group">
-      <div className="absolute left-[-5px] top-1.5 h-2.5 w-2.5 rounded-full bg-ocean group-hover:animate-pulse group-hover:shadow-[0_0_8px_rgba(13,148,136,0.6)] transition-all"></div>
-      <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-3">
-        <h3 className="font-display font-bold text-xl text-crisp">
-          {item.role} <span className="text-ocean">@ {item.institution || item.company}</span>
-        </h3>
-        <span className="font-mono text-sm text-cool mt-1 md:mt-0">{item.date}</span>
+    <article className="relative border-l border-line pb-8 pl-6 last:pb-0 md:pl-8">
+      <span aria-hidden="true" className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent" />
+      <div className="flex flex-col gap-x-4 md:flex-row md:items-baseline md:justify-between">
+        <h3 className="min-w-0 font-display text-xl font-bold text-ink">{item.institution || item.company}</h3>
+        <DateText>{item.date}</DateText>
       </div>
-      <ul className="list-none space-y-2">
-        {item.bullets.map((bullet, i) => (
-          <li key={i} className="font-body text-cool text-sm leading-relaxed flex items-start before:content-['▹'] before:text-ocean before:mr-3 before:font-mono">
-            {bullet}
+      <p className="mb-3 mt-1 text-base font-semibold text-accent">{item.role}</p>
+      <ul className="max-w-[72ch] space-y-1.5">
+        {item.bullets.map((bullet) => (
+          <li
+            key={bullet}
+            className="relative pl-5 text-[0.9375rem] leading-relaxed text-muted before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-accent before:content-['']"
+          >
+            {emphasise(bullet, item.highlights)}
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }

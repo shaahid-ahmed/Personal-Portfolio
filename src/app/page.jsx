@@ -1,142 +1,138 @@
-"use client";
-import { useState } from 'react';
 import { data } from '@/data/content';
-import { useGithubProjects } from '@/hooks/useGithubProjects';
+import DateText from '@/components/DateText';
 import Hero from '@/components/Hero';
 import Section from '@/components/Section';
 import TimelineItem from '@/components/TimelineItem';
-import ProjectCard from '@/components/ProjectCard';
-import FilterBar from '@/components/FilterBar';
+import ProjectsSection from '@/components/ProjectsSection';
 import HackathonCard from '@/components/HackathonCard';
 import SkillBadge from '@/components/SkillBadge';
 import PublicationCard from '@/components/PublicationCard';
+import { GitHubIcon, LinkedInIcon, MailIcon } from '@/components/Icons';
+
+const skillGroups = [
+  { key: 'languages', label: 'Languages' },
+  { key: 'ml', label: 'ML & Data' },
+  { key: 'tools', label: 'Tools & Platforms' },
+];
+
+function Timeline({ items }) {
+  return (
+    <div>
+      {items.map((item) => (
+        <TimelineItem key={`${item.institution || item.company}-${item.role}`} item={item} />
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
-  const allProjects = useGithubProjects();
-  const [activeFilter, setActiveFilter] = useState('All');
-
-  const filteredProjects = activeFilter === 'All' 
-    ? allProjects 
-    : allProjects.filter(p => p.category === activeFilter);
-
-  const projectCategories = ['All', ...new Set(data.projects.map(p => p.category))];
+  const { personal } = data;
 
   return (
-    <main className="flex min-h-screen flex-col items-center pb-24">
-      <Hero data={data.personal} />
+    <main id="main" tabIndex={-1} className="min-h-screen pb-16 focus-visible:outline-none md:pb-24">
+      <Hero data={personal} roles={data.projectRoles} />
 
-      <div className="max-w-5xl w-full px-6 flex flex-col gap-24">
-        
-        {/* EDUCATION */}
-        <Section id="education" title="Education">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {data.education.map((edu, idx) => (
-              <div key={idx} className="bg-surface p-6 border-l-2 border-ocean/20 hover:border-ocean transition-colors">
-                <h3 className="font-display font-bold text-xl">{edu.degree}</h3>
-                <p className="text-ocean font-mono text-sm mt-1 mb-3">{edu.institution}</p>
-                <p className="text-cool text-sm">{edu.specialization}</p>
-                <p className="text-cool font-mono text-xs mt-4">{edu.date}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* EXPERIENCE */}
+      <div className="shell flex flex-col gap-14 md:gap-20 md:pt-12">
         <Section id="experience" title="Work Experience">
-          <div className="space-y-6">
-            {data.experience.map((exp, idx) => (
-              <TimelineItem key={idx} item={exp} />
-            ))}
-          </div>
+          <Timeline items={data.experience} />
         </Section>
 
-        {/* RESEARCH */}
         <Section id="research" title="Research">
-          <div className="space-y-6">
-            {data.research.map((res, idx) => (
-              <TimelineItem key={idx} item={res} />
-            ))}
-          </div>
+          <Timeline items={data.research} />
         </Section>
 
-        {/* TEACHING */}
+        <Section id="education" title="Education">
+          <ul className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+            {data.education.map((edu) => (
+              <li key={edu.degree} className="flex min-w-0 flex-col border-t border-line pt-4">
+                <h3 className="font-display text-lg font-bold">{edu.degree}</h3>
+                <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{edu.institution}</p>
+                <p className="mb-2 mt-1 grow text-[0.9375rem] text-muted">{edu.specialization}</p>
+                <p>
+                  <DateText>{edu.date}</DateText>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section id="teaching" title="Teaching">
-          <div className="space-y-6">
-            {data.teaching.map((teach, idx) => (
-              <TimelineItem key={idx} item={teach} />
-            ))}
-          </div>
+          <Timeline items={data.teaching} />
         </Section>
 
-        {/* PROJECTS */}
         <Section id="projects" title="Projects">
-          <FilterBar 
-            categories={projectCategories} 
-            activeFilter={activeFilter} 
-            setActiveFilter={setActiveFilter} 
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-            {filteredProjects.map(project => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+          <ProjectsSection projects={data.projects} roles={data.projectRoles} githubUrl={personal.github} />
         </Section>
 
-        {/* HACKATHONS */}
         <Section id="hackathons" title="Hackathons">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {data.hackathons.map((hack, idx) => (
-              <HackathonCard key={idx} hackathon={hack} />
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {data.hackathons.map((hackathon) => (
+              <li key={hackathon.name} className="min-w-0">
+                <HackathonCard hackathon={hackathon} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="publications" title="Publications">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {data.publications.map((pub) => (
+              <li key={pub.url} className="min-w-0">
+                <PublicationCard pub={pub} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="skills" title="Technical Skills">
+          <div className="space-y-6">
+            {skillGroups.map(({ key, label }) => (
+              <div key={key} className="gap-6 md:grid md:grid-cols-[11rem_1fr] md:items-baseline">
+                <h3 className="mb-3 text-sm font-semibold text-accent md:mb-0">{label}</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {data.skills[key].map((skill) => (
+                    <SkillBadge key={skill} skill={skill} />
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </Section>
 
-      {/* PUBLICATIONS */}
-<Section id="publications" title="Publications">
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {data.publications.map((pub, index) => (
-      <PublicationCard key={index} pub={pub} />
-    ))}
-  </div>
-</Section>
-
-        {/* SKILLS */}
-        <Section id="skills" title="Technical Skills">
-          <div className="space-y-8">
-            <div>
-              <h4 className="font-mono text-ocean text-sm mb-4">Languages</h4>
-              <div className="flex flex-wrap gap-3">
-                {data.skills.languages.map(skill => <SkillBadge key={skill} skill={skill} />)}
-              </div>
-            </div>
-            <div>
-              <h4 className="font-mono text-ocean text-sm mb-4">ML & Data</h4>
-              <div className="flex flex-wrap gap-3">
-                {data.skills.ml.map(skill => <SkillBadge key={skill} skill={skill} />)}
-              </div>
-            </div>
-            <div>
-              <h4 className="font-mono text-ocean text-sm mb-4">Tools & Platforms</h4>
-              <div className="flex flex-wrap gap-3">
-                {data.skills.tools.map(skill => <SkillBadge key={skill} skill={skill} />)}
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* CONTACT */}
         <Section id="contact" title="Contact">
-          <div className="bg-surface p-8 text-center border border-ocean/20">
-            <h3 className="font-display text-3xl mb-4">Ready to build?</h3>
-            <p className="text-cool mb-8 max-w-lg mx-auto">
-              I am currently open to new opportunities in software engineering, machine learning, and quantitative research.
+          <div className="border border-line bg-surface px-6 py-10 text-center md:px-10">
+            <h3 className="mb-3 font-display text-3xl font-bold">Get in touch</h3>
+            <p className="mx-auto mb-6 max-w-[46ch] leading-relaxed text-muted">
+              I&rsquo;m always glad to talk about software engineering, machine learning and quantitative research.
             </p>
-            <a href={`mailto:${data.personal.email}`} className="inline-block bg-ocean/10 text-seafoam border border-ocean hover:bg-ocean hover:text-navy transition-colors px-8 py-3 font-mono text-sm font-bold">
-              GET IN TOUCH
+            <a href={`mailto:${personal.email}`} className="btn btn-primary px-8">
+              <MailIcon />
+              Get in touch
             </a>
+            <p className="mt-4">
+              <a
+                href={`mailto:${personal.email}`}
+                className="inline-flex min-h-11 items-center break-all font-mono text-base text-ink underline decoration-accent/50 hover:text-accent"
+              >
+                {personal.email}
+              </a>
+            </p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-3">
+              <li>
+                <a href={personal.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                  <GitHubIcon />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={personal.linkedin} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                  <LinkedInIcon />
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
           </div>
         </Section>
-
       </div>
     </main>
   );

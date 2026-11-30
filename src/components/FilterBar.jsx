@@ -1,17 +1,15 @@
-export default function FilterBar({ categories, activeFilter, setActiveFilter }) {
+export default function FilterBar({ options, activeFilter, setActiveFilter }) {
   return (
-    <div className="flex flex-wrap gap-4 mb-4">
-      {categories.map(cat => (
+    <div role="group" aria-label="Filter projects by role" className="flex flex-wrap gap-2">
+      {options.map((option) => (
         <button
-          key={cat}
-          onClick={() => setActiveFilter(cat)}
-          className={`font-mono text-sm px-4 py-1 border transition-colors ${
-            activeFilter === cat 
-              ? 'bg-ocean/20 border-ocean text-seafoam' 
-              : 'border-ocean/20 text-cool hover:border-ocean hover:text-crisp'
-          }`}
+          key={option}
+          type="button"
+          aria-pressed={activeFilter === option}
+          onClick={() => setActiveFilter(option)}
+          className="btn border-line bg-surface px-4 text-muted hover:border-accent hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
         >
-          {cat}
+          {option}
         </button>
       ))}
     </div>
